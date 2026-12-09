@@ -1,0 +1,52 @@
+{
+  "saturatedRuns": [
+    {
+      "first": 6000000,
+      "last": 6008000,
+      "length": 8000,
+      "value": 8388607,
+      "saturated": true
+    },
+    {
+      "first": 7000000,
+      "last": 7008000,
+      "length": 8000,
+      "value": 8388606,
+      "saturated": false
+    },
+    {
+      "first": 11996000,
+      "last": 12004000,
+      "length": 8000,
+      "value": 8388607,
+      "saturated": true
+    },
+    {
+      "first": 29995000,
+      "last": 30000000,
+      "length": 5000,
+      "value": 8388607,
+      "saturated": true
+    },
+    {
+      "first": 3000000,
+      "last": 3004000,
+      "length": 4000,
+      "value": -8388608,
+      "saturated": true
+    },
+    {
+      "first": 15000000,
+      "last": 15002000,
+      "length": 2000,
+      "value": 8388607,
+      "saturated": true
+    }
+  ],
+  "contacts": [
+    5000000,
+    9000000,
+    9000001
+  ],
+  "contactSamples": 27003
+}

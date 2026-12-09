@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平顶波形查看器 · 饱和时长</title>
+<link rel="stylesheet" href="./src/ui/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <h1>平顶波形查看器</h1>
+    <span class="sub">饱和整平带 · 框内时长</span>
+  </div>
+  <div class="actions">
+    <select id="examples" aria-label="示例选区"></select>
+    <button id="btn-jump" disabled title="把视图跳回选区所在的原始带">↩ 跳回原带</button>
+    <button id="btn-reload" disabled>重新载入</button>
+    <button id="btn-load" class="primary">载入记录</button>
+  </div>
+</header>
+
+<div id="status" class="status" role="status">
+  <span id="status-text">未载入记录</span>
+  <span class="progress"><span id="progress-bar"></span></span>
+</div>
+
+<main>
+  <section class="panel overview-panel">
+    <div class="panel-head">
+      <h2>全记录概览</h2>
+      <span id="meta" class="meta">—</span>
+    </div>
+    <canvas id="overview" class="overview" aria-label="全记录概览"></canvas>
+    <p class="hint">在概览上拖拽可框选全记录范围；青色窗口为当前观察位置。</p>
+  </section>
+
+  <section class="panel band-panel">
+    <div class="panel-head">
+      <h2 id="band-title">当前带</h2>
+      <span id="band-info" class="meta">—</span>
+    </div>
+    <canvas id="band" class="band" aria-label="当前原始带"></canvas>
+    <p class="hint">在带内拖拽框选；红色虚线为量程上下限，平顶贴线即为饱和。</p>
+  </section>
+
+  <section class="panel detail-panel">
+    <div class="panel-head">
+      <h2>框内细节</h2>
+      <span id="detail-caption" class="meta">—</span>
+    </div>
+    <canvas id="detail" class="detail" aria-label="框内原始样本"></canvas>
+    <p class="hint">原始样本逐点绘制；红色竖条是整平带两端，超出选区的部分以底色显示。</p>
+  </section>
+
+  <section class="panel result-panel">
+    <div class="panel-head">
+      <h2>计量结果</h2>
+      <span id="verdict" class="verdict idle">待选区</span>
+    </div>
+    <div class="grid">
+      <div class="metric wide">
+        <label>框内持续时长</label>
+        <output id="metric-duration" class="big">—</output>
+        <small id="metric-count">—</small>
+      </div>
+      <div class="metric">
+        <label>平顶起点</label>
+        <output id="plateau-start">—</output>
+        <small id="plateau-start-time">—</small>
+      </div>
+      <div class="metric">
+        <label>平顶终点</label>
+        <output id="plateau-end">—</output>
+        <small id="plateau-end-time">—</small>
+      </div>
+      <div class="metric">
+        <label>平顶全长（含框外）</label>
+        <output id="plateau-length">—</output>
+      </div>
+      <div class="metric">
+        <label>框内整平交点</label>
+        <output id="flat-in-box">—</output>
+      </div>
+      <div class="metric">
+        <label>平顶值 / 量程</label>
+        <output id="value">—</output>
+      </div>
+      <div class="metric">
+        <label>距量程刻度</label>
+        <output id="ticks">—</output>
+      </div>
+      <div class="metric">
+        <label>超出边框（左 / 右）</output>
+        <output id="outside">—</output>
+      </div>
+      <div class="metric">
+        <label>覆盖带</label>
+        <output id="metric-bands">—</output>
+      </div>
+      <div class="metric">
+        <label>框内最大值</label>
+        <output id="box-max">—</output>
+        <small id="box-max-note">—</small>
+      </div>
+    </div>
+
+    <div class="manual">
+      <label>起点 <input id="sel-first" type="number" min="0" step="1"></label>
+      <label>终点 <input id="sel-last" type="number" min="0" step="1"></label>
+      <button id="btn-apply">应用选区</button>
+      <button id="btn-clear">清除</button>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

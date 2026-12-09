@@ -1,0 +1,32 @@
+{
+  "name": "clipped-waveform-duration",
+  "version": "1.0.0",
+  "description": "Pinned-top waveform viewer: measure saturated flat-top duration from a box selection over a 30M-sample record",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "gen": "node scripts/generate-demo.mjs",
+    "test": "node --test test/core.test.mjs test/browser.test.mjs",
+    "test:core": "node --test test/core.test.mjs",
+    "test:browser": "node --test test/browser.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ljzljz520/clipped-waveform-duration-1208-03-4.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ljzljz520/clipped-waveform-duration-1208-03-4/issues"
+  },
+  "homepage": "https://github.com/ljzljz520/clipped-waveform-duration-1208-03-4#readme",
+  "type": "module",
+  "private": "true",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

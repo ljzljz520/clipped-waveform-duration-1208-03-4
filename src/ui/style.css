@@ -1,0 +1,130 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0e14;
+  --panel: #111822;
+  --panel-edge: #1d2735;
+  --text: #c8d3e3;
+  --sub: #7d8ca3;
+  --accent: #4f9fff;
+  --warn: #ffb74d;
+  --bad: #ff5d5d;
+  --good: #45d483;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  font-size: 14px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: #0c1219;
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand h1 { font-size: 17px; margin: 0; letter-spacing: .5px; }
+.brand .sub { color: var(--sub); font-size: 12px; }
+.dot { width: 9px; height: 9px; radius: 50%; border-radius: 50%; background: var(--bad); box-shadow: 0 0 10px var(--bad); align-self: center; }
+
+.actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+button, select, input {
+  font: inherit;
+  color: var(--text);
+  background: #172130;
+  border: 1px solid #263447;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: #3d5573; background: #1d2a3d; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: #173d6b; border-color: #275ba0; color: #dcecff; }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 18px;
+  font-size: 12px;
+  color: var(--sub);
+  border-bottom: 1px solid var(--panel-edge);
+  background: #0b1017;
+}
+.progress { flex: 0 0 160px; height: 4px; background: #1b2432; border-radius: 2px; overflow: hidden; }
+#progress-bar { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s linear; }
+
+main { padding: 14px 18px 40px; display: grid; gap: 14px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  padding: 12px 14px 10px;
+}
+
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.panel-head h2 { font-size: 13px; font-weight: 600; margin: 0; color: #9fb2ca; letter-spacing: .4px; }
+.meta { font-size: 11px; color: var(--sub); font-family: ui-monospace, monospace; }
+
+canvas { display: block; width: 100%; border-radius: 6px; background: #0d1117; }
+.overview { height: 150px; cursor: crosshair; }
+.band { height: 220px; cursor: crosshair; }
+.detail { height: 180px; }
+
+.hint { margin: 6px 2px 0; font-size: 11px; color: var(--sub); }
+
+.result-panel .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  background: #0e151f;
+  border: 1px solid #1b2634;
+  border-radius: 8px;
+  padding: 9px 11px;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.metric.wide { grid-column: span 2; }
+.metric label { font-size: 11px; color: var(--sub); }
+.metric output { font-family: ui-monospace, monospace; font-size: 16px; color: #e6edf7; }
+.metric output.big { font-size: 24px; color: #ffffff; }
+.metric small { font-size: 10px; color: var(--sub); font-family: ui-monospace, monospace; }
+
+.verdict {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  font-family: ui-monospace, monospace;
+}
+.verdict.idle { color: var(--sub); border-color: #263447; }
+.verdict.saturated { color: #ffd7d7; background: #461c1c; border-color: #7c2a2a; }
+.verdict.clean { color: #c8f7dc; background: #123524; border-color: #1f5a38; }
+
+.manual { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid #1b2634; }
+.manual label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sub); }
+.manual input { width: 140px; }
+
+@media (max-width: 720px) {
+  .metric.wide { grid-column: span 1; }
+  .brand .sub { display: none; }
+}

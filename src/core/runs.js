@@ -92,6 +92,22 @@ export class RunIndex {
     return ans;
   }
 
+  /** Every run overlapping [first, last), in order, as {first, last, rail}. */
+  runsIn(first, last) {
+    if (!this.#built) throw new Error('RunIndex not built');
+    const out = [];
+    if (last <= first) return out;
+    const i0 = this.#lastStartBefore(first);
+    for (let i = Math.max(0, i0 - 1); i < this.#starts.length; i++) {
+      const s = this.#starts[i];
+      if (s >= last) break;
+      const e = this.#ends[i];
+      if (e <= first) continue;
+      out.push({ first: s, last: e, rail: this.#rails[i] === 0 ? 'top' : 'bottom' });
+    }
+    return out;
+  }
+
   /** The run with the most rail samples inside [first, last), ties -> earlier. */
   query(manifest, first, last) {
     if (!this.#built) throw new Error('RunIndex not built');

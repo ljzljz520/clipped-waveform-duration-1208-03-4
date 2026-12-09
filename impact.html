@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冲击试验 · 量程试选与签样</title>
+<link rel="stylesheet" href="./src/ui/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <h1>冲击试验 · 量程试选与签样</h1>
+    <span class="sub" id="impact-id">—</span>
+  </div>
+  <div class="actions">
+    <a class="nav-link" href="./index.html">← 平顶波形查看器</a>
+    <button id="btn-reload" disabled>重新载入</button>
+    <button id="btn-load" class="primary">载入记录</button>
+  </div>
+</header>
+
+<div id="status" class="status" role="status">
+  <span id="status-text">未载入记录</span>
+  <span class="progress"><span id="progress-bar"></span></span>
+</div>
+
+<main>
+  <section class="panel compare-panel">
+    <div class="panel-head">
+      <h2>同一次冲击 · 双档并排实录</h2>
+      <div class="candidate-bar">
+        <span class="meta">候选档位</span>
+        <label><input type="radio" name="candidate" id="cand-high" value="high" disabled> 高档</label>
+        <label><input type="radio" name="candidate" id="cand-low" value="low" disabled> 低档</label>
+        <span id="rec-badge" class="badge idle">待评估</span>
+      </div>
+    </div>
+    <canvas id="cmp-high" class="lane" aria-label="高档实录"></canvas>
+    <canvas id="cmp-low" class="lane" aria-label="低档实录"></canvas>
+    <div class="view-bar">
+      <button id="btn-view-impact" disabled>冲击窗口</button>
+      <button id="btn-view-all" disabled>全记录</button>
+      <span id="view-caption" class="meta">—</span>
+    </div>
+    <p class="hint">两图共用同一时间轴；红色竖带为削顶时段，绿色底纹为微振评估窗，蓝框为当前候选档位。在图内拖拽可框选回看窗口。</p>
+  </section>
+
+  <section class="panel metrics-panel">
+    <div class="panel-head">
+      <h2>量程试选依据</h2>
+      <span id="meta" class="meta">—</span>
+    </div>
+    <table class="data" id="range-metrics">
+      <thead>
+        <tr><th>档位</th><th>饱和时长</th><th>削顶段数</th><th>最长削顶</th><th>最小可辨微振</th><th>实测微振（峰峰）</th><th>微振可辨</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="recommendation" class="recommendation">—</div>
+  </section>
+
+  <section class="panel clips-panel">
+    <div class="panel-head">
+      <h2>削顶时段</h2>
+      <span class="meta">冲击窗口内 · 点击行回看原始片段</span>
+    </div>
+    <table class="data" id="clip-table">
+      <thead>
+        <tr><th>档位</th><th>贴限</th><th>起点</th><th>终点</th><th>时长</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel detail-panel">
+    <div class="panel-head">
+      <h2>原始片段回看（签发前）</h2>
+      <span id="seg-caption" class="meta">—</span>
+    </div>
+    <canvas id="seg-high" class="lane small" aria-label="高档原始片段"></canvas>
+    <canvas id="seg-low" class="lane small" aria-label="低档原始片段"></canvas>
+    <p class="hint">原始样本逐点绘制；红点为贴限样本，红带为削顶时段。</p>
+  </section>
+
+  <section class="panel cal-panel">
+    <div class="panel-head">
+      <h2>校准核对 · 四组独立记录 × 两档</h2>
+      <span id="cal-verdict" class="badge idle">待核对</span>
+    </div>
+    <table class="data" id="cal-table">
+      <thead>
+        <tr><th>校准记录</th><th>档位</th><th>参考值 (g)</th><th>实录 (刻度)</th><th>误差 (刻度)</th><th>判定</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel sign-panel">
+    <div class="panel-head">
+      <h2>签样</h2>
+      <span id="sign-state" class="badge idle">未签发</span>
+    </div>
+    <div class="sign-form">
+      <label>检定员 <input id="verifier" type="text" value="检定员-01" maxlength="32"></label>
+      <span class="meta">选定档位：<output id="sign-range">—</output></span>
+      <button id="btn-sign" class="primary" disabled>签发</button>
+      <button id="btn-retrieve" disabled>领回原始记录</button>
+    </div>
+    <div id="sign-result" class="sign-result">—</div>
+    <div id="retrieve-result" class="sign-result">—</div>
+  </section>
+</main>
+
+<script type="module" src="./src/ui/impact-app.js"></script>
+</body>
+</html>

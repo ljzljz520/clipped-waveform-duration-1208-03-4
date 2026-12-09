@@ -124,6 +124,73 @@ canvas { display: block; width: 100%; border-radius: 6px; background: #0d1117; }
 .manual label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sub); }
 .manual input { width: 140px; }
 
+/* impact range trial */
+.nav-link { color: var(--accent); font-size: 12px; text-decoration: none; }
+.nav-link:hover { text-decoration: underline; }
+
+canvas.lane { height: 190px; cursor: crosshair; margin-bottom: 6px; }
+canvas.lane.small { height: 150px; cursor: default; }
+
+.candidate-bar { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.candidate-bar label { display: flex; align-items: center; gap: 4px; color: var(--text); cursor: pointer; }
+.candidate-bar input { accent-color: var(--accent); }
+
+.badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #263447;
+  color: var(--sub);
+  font-family: ui-monospace, monospace;
+  white-space: nowrap;
+}
+.badge.ok { color: #c8f7dc; background: #123524; border-color: #1f5a38; }
+.badge.bad { color: #ffd7d7; background: #461c1c; border-color: #7c2a2a; }
+.badge.idle { color: var(--sub); }
+
+.view-bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+}
+table.data th, table.data td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #1b2634;
+  color: var(--text);
+}
+table.data th { color: var(--sub); font-weight: 500; font-size: 11px; }
+table.data td.ok { color: var(--good); }
+table.data td.bad { color: var(--bad); }
+table.data tr[data-range] td:first-child { color: #9fb2ca; }
+
+.recommendation {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid #1b2634;
+  border-radius: 8px;
+  background: #0e151f;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.sign-form { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sign-form label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sub); }
+.sign-form input { width: 140px; }
+.sign-result {
+  margin-top: 10px;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: var(--sub);
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.6;
+}
+
 @media (max-width: 720px) {
   .metric.wide { grid-column: span 1; }
   .brand .sub { display: none; }

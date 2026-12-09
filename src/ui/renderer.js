@@ -29,6 +29,8 @@ const COLORS = {
   sub: '#7d8ca3',
 };
 
+export { COLORS };
+
 function valueToY(v, min, max, top, bottom) {
   const span = max - min || 1;
   return bottom - ((v - min) / span) * (bottom - top);

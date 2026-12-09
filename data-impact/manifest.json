@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "kind": "impact-range-trial",
+  "format": "int32le",
+  "impactId": "IMP-2026-1209-01",
+  "sampleRate": 20000,
+  "samplesPerRange": 12000000,
+  "impact": {
+    "windowFirst": 5980000,
+    "windowLast": 6040600,
+    "microFirst": 6002000,
+    "microLast": 6040600
+  },
+  "ranges": [
+    {
+      "id": "high",
+      "label": "高档 ±8 g",
+      "file": "range-high.bin",
+      "fullScale": 8388607,
+      "minValue": -8388608,
+      "fullScaleG": 8
+    },
+    {
+      "id": "low",
+      "label": "低档 ±0.5 g",
+      "file": "range-low.bin",
+      "fullScale": 8388607,
+      "minValue": -8388608,
+      "fullScaleG": 0.5
+    }
+  ],
+  "calibrations": [
+    {
+      "id": "CAL-01",
+      "label": "校准记录 01",
+      "points": [
+        {
+          "range": "high",
+          "referenceG": 2.5,
+          "recordedTicks": 2621440
+        },
+        {
+          "range": "high",
+          "referenceG": -4,
+          "recordedTicks": -4194303
+        },
+        {
+          "range": "high",
+          "referenceG": 0.125,
+          "recordedTicks": 131072
+        },
+        {
+          "range": "low",
+          "referenceG": 0.1,
+          "recordedTicks": 1677721
+        },
+        {
+          "range": "low",
+          "referenceG": -0.25,
+          "recordedTicks": -4194303
+        },
+        {
+          "range": "low",
+          "referenceG": 0.4,
+          "recordedTicks": 6710886
+        }
+      ]
+    },
+    {
+      "id": "CAL-02",
+      "label": "校准记录 02",
+      "points": [
+        {
+          "range": "high",
+          "referenceG": 6,
+          "recordedTicks": 6291455
+        },
+        {
+          "range": "high",
+          "referenceG": -1.5,
+          "recordedTicks": -1572864
+        },
+        {
+          "range": "high",
+          "referenceG": 0.02,
+          "recordedTicks": 20972
+        },
+        {
+          "range": "low",
+          "referenceG": -0.05,
+          "recordedTicks": -838861
+        },
+        {
+          "range": "low",
+          "referenceG": 0.3,
+          "recordedTicks": 5033164
+        },
+        {
+          "range": "low",
+          "referenceG": -0.45,
+          "recordedTicks": -7549746
+        }
+      ]
+    },
+    {
+      "id": "CAL-03",
+      "label": "校准记录 03",
+      "points": [
+        {
+          "range": "high",
+          "referenceG": 0.5,
+          "recordedTicks": 524288
+        },
+        {
+          "range": "high",
+          "referenceG": -7.5,
+          "recordedTicks": -7864319
+        },
+        {
+          "range": "high",
+          "referenceG": 3.3,
+          "recordedTicks": 3460300
+        },
+        {
+          "range": "low",
+          "referenceG": 0.42,
+          "recordedTicks": 7046430
+        },
+        {
+          "range": "low",
+          "referenceG": -0.12,
+          "recordedTicks": -2013266
+        },
+        {
+          "range": "low",
+          "referenceG": 0.06,
+          "recordedTicks": 1006633
+        }
+      ]
+    },
+    {
+      "id": "CAL-04",
+      "label": "校准记录 04",
+      "points": [
+        {
+          "range": "high",
+          "referenceG": -0.75,
+          "recordedTicks": -786432
+        },
+        {
+          "range": "high",
+          "referenceG": 5.5,
+          "recordedTicks": 5767167
+        },
+        {
+          "range": "high",
+          "referenceG": -2.2,
+          "recordedTicks": -2306867
+        },
+        {
+          "range": "low",
+          "referenceG": -0.3,
+          "recordedTicks": -5033164
+        },
+        {
+          "range": "low",
+          "referenceG": 0.15,
+          "recordedTicks": 2516582
+        },
+        {
+          "range": "low",
+          "referenceG": -0.08,
+          "recordedTicks": -1342177
+        }
+      ]
+    }
+  ],
+  "generated": true
+}

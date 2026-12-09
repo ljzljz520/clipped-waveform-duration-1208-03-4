@@ -146,4 +146,15 @@ export class BucketIndex {
     for (let k = ba; k <= bb; k++) if (this.#max[k] > mx) mx = this.#max[k];
     return mx === EMPTY_MAX ? null : mx;
   }
+
+  /** Exact min over [first, last) at bucket resolution. */
+  rangeMin(first, last) {
+    if (last <= first) return null;
+    const ba = this.bucketOf(first);
+    const bb = this.bucketOf(last - 1);
+    if (ba < 0 || bb < ba) return null;
+    let mn = EMPTY_MIN;
+    for (let k = ba; k <= bb; k++) if (this.#min[k] < mn) mn = this.#min[k];
+    return mn === EMPTY_MIN ? null : mn;
+  }
 }

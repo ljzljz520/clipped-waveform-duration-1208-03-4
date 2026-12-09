@@ -1,0 +1,37 @@
+{
+  "impact": {
+    "windowFirst": 5980000,
+    "windowLast": 6040600,
+    "microFirst": 6002000,
+    "microLast": 6040600
+  },
+  "ranges": {
+    "high": {
+      "clippedRuns": [],
+      "satSamplesInWindow": 0,
+      "microP2pTicks": 128,
+      "microMin": -64,
+      "microMax": 64
+    },
+    "low": {
+      "clippedRuns": [
+        {
+          "first": 5999432,
+          "last": 5999969,
+          "rail": "top",
+          "count": 537
+        },
+        {
+          "first": 6000032,
+          "last": 6000569,
+          "rail": "bottom",
+          "count": 537
+        }
+      ],
+      "satSamplesInWindow": 1074,
+      "microP2pTicks": 2051,
+      "microMin": -1023,
+      "microMax": 1028
+    }
+  }
+}
